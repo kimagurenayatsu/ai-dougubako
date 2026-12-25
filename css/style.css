@@ -25,3 +25,4 @@ h1 { font-size: clamp(40px, 15vw, 92px); font-weight: 900; line-height: 1.1; let
 @media (hover: hover) { .tools a:hover .tool { transform: translateY(-7px); } }
 @media (min-width: 640px) { main { padding: 44px 30px 60px; } .handle { height: 44px; border-width: 13px; } .box { padding: 20px; } .plate { padding: 18px 32px 22px; } h1 small { font-size: 21px; } .ask { font-size: 23px; padding: 18px 2px 12px; } .tools a { grid-template-columns: 42% 1fr; gap: 30px; padding: 22px 26px; } .txt b { font-size: 27px; } .txt span { font-size: 18px; } .free, .foot p { font-size: 18px; } .free { padding-top: 16px; } .foot .fine { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.sw { background: #fff3c4; border: 2px solid var(--under); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; font-weight: 700; text-align: center; }

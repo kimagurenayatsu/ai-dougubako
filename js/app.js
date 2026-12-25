@@ -1,8 +1,22 @@
 'use strict';
+// 作者用。?count=off で開いた端末では、ほかのアプリも含めて数えない。?count=on で元に戻す
+{
+  const url = new URL(location.href), sw = url.searchParams.get('count');
+  if (sw === 'off' || sw === 'on') {
+    let text = sw === 'off' ? 'この端末では、アクセスを数えません。' : 'この端末でも、アクセスを数えます。';
+    try { if (sw === 'off') localStorage.setItem('skipgc', 't'); else localStorage.removeItem('skipgc'); } catch (e) { text = 'この端末には、設定を残せませんでした。'; }
+    const p = document.createElement('p'); p.className = 'sw'; p.setAttribute('role', 'status'); p.textContent = text;
+    document.querySelector('main').prepend(p);
+    url.searchParams.delete('count'); history.replaceState(null, '', url); // 人に送っても、相手の設定は変わらないようにする
+  }
+}
 // アクセス計測（GoatCounter / Cookieなし）。送るのは、ページ名・来た元・Xなどの目印・どの道具を選んだか、だけ
 function sendCount(params) {
   try {
     if (location.hostname !== 'kimagurenayatsu.github.io' || navigator.webdriver) return;
+    let off = false; // 作者の端末は数えない
+    try { off = localStorage.getItem('skipgc') === 't'; } catch (e) { /* 読めないときは、ふつうに数える */ }
+    if (off) return;
     const u = new URL('https://kimagurenayatsu.goatcounter.com/count');
     for (const [k, v] of Object.entries(params)) if (v) u.searchParams.set(k, v);
     u.searchParams.set('rnd', Math.random().toString(36).slice(2));
